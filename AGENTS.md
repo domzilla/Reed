@@ -3,13 +3,6 @@
 ## Project Overview
 RSS/Atom/JSON Feed reader for iOS and iPadOS. Fork of NetNewsWire with customizations.
 
-## Tech Stack
-- **Languages**: Swift (primary), Objective-C (`Model/Parser/ObjC`, `Model/Persistence/Database/ObjC`, `Extensions/ObjC`, `Utilities/ObjC` under `src/Reed/Classes/`, plus vendored FMDB)
-- **UI Framework**: UIKit
-- **Programmatic UI only** - No storyboards or XIBs (except launch screens)
-- **IDE**: Xcode
-- **Platforms**: iOS, iPadOS
-
 ## Guides (MANDATORY)
 Read `~/Agents/Guides/xcode-project-guide.md` in full before planning or editing anything.
 
@@ -18,34 +11,22 @@ Read these in full before touching the matching code:
 - Objective-C style (`.h`, `.m`): `~/Agents/Style/objc-style-guide.md`
 - Accessibility (UI code, XIBs, storyboards): `~/Agents/Guides/accessibility-guide.md`
 
-## Targets & Schemes
-- **Reed** (`src/Reed/`) — the app; scheme `Reed`.
-- **Reed Share Extension** (`src/ShareExtension/`) — share extension for adding feeds; scheme `Reed Share Extension`.
-- `src/Shared/` — code shared between the app and the extension.
-
 ## Dependencies
-- **DZFoundation** — local Swift package (`~/GIT/Libraries/DZFoundation`), linked by both targets
-- **swift-markdown** — remote Swift package (`https://github.com/apple/swift-markdown.git`, product `Markdown`), app only
+Before implementing, it is **mandatory** to get a quick overview of the local frameworks this project links (sources in `~/GIT/Libraries/` and `~/GIT/Epics/Libraries/`).
+
 - **FMDB** — vendored source in `src/Reed/Vendor/FMDB/`
-- **libxml2** — system library, app only
+
+**Always ask before modifying framework code** — changes can affect other apps.
 
 ## Localization (MANDATORY)
-- English only (`en`): `src/Reed/Resources/en.lproj/` and `src/ShareExtension/en.lproj/` (`Accessibility.strings`)
-
-## Build Commands
-```bash
-# Build
-xcodebuild -project src/Reed.xcodeproj -scheme "Reed" -destination "generic/platform=iOS Simulator" build
-
-# Clean
-xcodebuild -project src/Reed.xcodeproj -scheme "Reed" clean
-```
+- All user-facing strings must be localized into every language the project supports
 
 ## Testing (MANDATORY)
 No test targets exist in this project.
 
 ## Architecture
 ### UI Framework
+- Programmatic UI only: no storyboards or XIBs (except launch screens)
 - All view controllers use `init()` or `init(style:)` with programmatic setup
 - Auto Layout via anchor constraints
 - Cells registered programmatically in `viewDidLoad()` or `configureCollectionView()`
